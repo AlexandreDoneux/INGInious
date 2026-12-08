@@ -40,6 +40,9 @@
     <!-- selectize -->
     <link href="{{ url_for('static', filename='css/selectize.css', version='0.13.0') }}" rel="stylesheet">
 
+    <!-- DataTables -->
+    <link href="{{ url_for('static', filename='css/datatables.css', version='3.1.6') }}" rel="stylesheet">
+
     <!-- Icons -->
     <link rel="shortcut icon" href="{{ url_for('static', filename='icons/favicon.ico') }}">
     <link rel="apple-touch-icon" sizes="57x57" href="{{ url_for('static', filename='icons/apple-touch-icon-57x57.png') }}">
@@ -73,6 +76,8 @@
     <script src="{{ url_for('static', filename='js/libs/popper.min.js', version='1.14.4') }}" type="text/javascript" charset="utf-8"></script>
     <script src="{{ url_for('static', filename='js/libs/moment.min.js', version='2.30.1') }}" type="text/javascript" charset="utf-8"></script>
     <script src="{{ url_for('static', filename='js/libs/moment-timezone-with-data.min.js', version='0.6.0') }}" type="text/javascript" charset="utf-8"></script>
+    <script src="{{ url_for('static', filename='js/libs/datatables.js', version='3.1.6') }}" type="text/javascript" charset="utf-8"></script>
+
     {% if  _("__is_rtl") == "true"%}
         <script src="{{ url_for('static', filename='js/libs/bootstrap-rtl.min.js', version='4.5.3') }}" type="text/javascript" charset="utf-8"></script>
     {% else %}
