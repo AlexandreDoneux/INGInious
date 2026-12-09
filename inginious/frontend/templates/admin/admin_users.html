@@ -27,8 +27,8 @@
 {% if feedback %}
     <p>{{feedback}}</p>
 {% endif %}
-<div class="card-deck m-0">
-    <table class="table">
+<div class="m-4">
+    <table id="users_table" class="table">
         <thead class="table-borderless">
             <tr>
                 <th>{{_("member")}}</th>
@@ -85,14 +85,6 @@
         {% endfor %}
         </tbody>
     </table>
-</div>
-    <!-- Pagination -->
-<div class="d-flex justify-content-center">
-    <ul id="pagination" class="pagination-sm"></ul>
-    <form id="page_form" method="post" action="users">
-        <input type="hidden" name="displayed_selection" value="{{displayed_selection}}">
-        <input id="page_input" type="hidden" name="page" value="1">
-    </form>
 </div>
 
 <!-- Modals -->
@@ -198,6 +190,14 @@
     </div>
 </div>
 
+<script>
+    new DataTable("#users_table", {
+        pageLength: 10,
+        lengthMenu: [5, 10, 25, 50],
+        order: [[0, "asc"]]
+    });
+</script>
+
 <script type="text/javascript">
     $('#delete_modal').on('show.bs.modal', function (event) {
       $('.modal-dialog .username').each(function (index) {
@@ -234,19 +234,6 @@
     });
     $(".activate_user").each(function(index) {
         $(this).tooltip({"placement": "bottom"});
-    });
-    $('#pagination').twbsPagination({
-        totalPages: {{ number_of_pages }},
-        startPage: {{ page_number }},
-        visiblePages: 5,
-
-        onPageClick: function (event, page) {
-            if(page != {{ page_number }}) {
-                $("#page_input").val(page)
-                $("#page_form").submit();
-            }
-
-        }
     });
 </script>
 
