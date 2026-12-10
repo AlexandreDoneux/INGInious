@@ -30,7 +30,6 @@
                 <th>{{_("member")}}</th>
                 <th>{{_("username")}}</th>
                 <th>{{_("email address")}}</th>
-                <th>{{_("bindings")}}</th>
                 <th>{{_("actions")}}</th>
             </tr>
         </thead>
@@ -45,8 +44,6 @@
                 </td>
                 <td>
                     <a href="mailto:{{ user.email }}">{{ user.email }}</a>
-                </td>
-                <td id="binding_{{ user.username }}"  style="display:none;" data-bindings="{{ user.bindings }}">
                 </td>
                 <td>
                     <div class="btn-group btn-group-sm" role="group">
