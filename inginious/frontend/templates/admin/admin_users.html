@@ -20,10 +20,6 @@
 
 
 <h2>{{ _("Users Administration") }}</h2>
-<div>
-    <button type="button" data-type="single" data-toggle="modal"
-            data-target="#add_modal" class="btn btn-info add_user" title="Add"><i class="fa fa-user-plus"></i> Add user</button>
-</div>
 {% if feedback %}
     <p>{{feedback}}</p>
 {% endif %}
@@ -34,17 +30,8 @@
                 <th>{{_("member")}}</th>
                 <th>{{_("username")}}</th>
                 <th>{{_("email address")}}</th>
-                <th>
-                    <div class="btn-group btn-group-sm" role="group">
-                        <a href="#" class="btn btn-info"
-                           title="{{ _('Download CSV') }}" data-toggle="tooltip" data-placement="bottom"><i class="fa fa-table"></i></a>
-                    </div>
-                </th>
-                <th>
-                    <form method="post" action="users">
-                        <input type="hidden" name="displayed_selection" value="{{displayed_selection}}">
-                     </form>
-                </th>
+                <th>{{_("bindings")}}</th>
+                <th>{{_("actions")}}</th>
             </tr>
         </thead>
         <tbody>
@@ -192,10 +179,38 @@
 
 <script>
     new DataTable("#users_table", {
-        pageLength: 10,
-        lengthMenu: [5, 10, 25, 50],
-        order: [[0, "asc"]]
+        pageLength: 20,
+        order: [[0, "asc"]],
+        layout: {
+            topStart: {
+                buttons: [
+                    {
+                        text: '<i class="fa fa-user-plus"></i> Add user',
+                        className: "btn btn-info",
+                        action: function(){
+                            $('#add_modal').modal('show');
+                        }
+                    }
+                ]
+            },
+            topEnd: [
+                'search',
+                {
+                    buttons: [
+                        {
+                            extend: 'csv',
+                            text: '<i class="fa fa-table"></i> Export csv',
+                            className: "btn btn-info",
+                            filename: 'users'
+                        }
+                    ]
+                }
+            ],
+            bottom: "paging",
+            bottomEnd: null
+        }
     });
+
 </script>
 
 <script type="text/javascript">
